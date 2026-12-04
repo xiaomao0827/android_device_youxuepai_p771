@@ -1,6 +1,4 @@
 system   /system_root  ext4  ro,barrier=1  wait,logical
-vendor   /vendor       ext4  ro,barrier=1  wait,logical
-product  /product      ext4  ro,barrier=1  wait,logical
 
 /dev/block/by-name/userdata  /data      ext4  noatime,nosuid,nodev,noauto_da_alloc,errors=panic  wait
 /dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait
