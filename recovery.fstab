@@ -4,6 +4,7 @@ system   /system_root  ext4  ro,barrier=1  wait,logical
 /dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait
 /dev/block/by-name/metadata  /metadata  ext4  noatime,nosuid,nodev,discard                      wait
 
+/dev/block/by-name/misc      /misc      emmc  defaults  defaults
 /dev/block/by-name/boot      /boot      emmc  defaults  defaults
 /dev/block/by-name/recovery  /recovery  emmc  defaults  defaults
 /dev/block/by-name/nvram     /nvram     emmc  defaults  defaults
