@@ -57,7 +57,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 BOARD_RECOVERY_SWIPE := true
 
 TW_THEME := landscape_hdpi
-TW_ROTATION := 0
+TW_ROTATION := 90
 TW_DEVICE_VERSION := P771
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 128
@@ -73,7 +73,14 @@ TW_INCLUDE_FUSE_EXFAT := true
 TW_INCLUDE_FUSE_NTFS := true
 TW_USE_TOOLBOX := true
 TW_SCREEN_BLANK_ON_BOOT := true
-TW_INPUT_BLACKLIST := "ACCDET,dbmdx4,ls98xx-prox,ls98xx-als,ln4913,ln4912"
+TW_INPUT_BLACKLIST := "ACCDET,dbmdx4,ls98xx-prox,ls98xx-als,ln4913,ln4912,mtk-tpd"
+
+# 面板原生 1200x1920，横屏 UI 1920x1200：
+# TW_ROTATION=90 让 gr_fb_width()=1920 / gr_fb_height()=1200，
+# 但触摸(evdev himax, 上报 1200x1920) 仍需交换 XY 并翻转 Y 才能对齐。
+# 这两个宏 Soong 默认不传，由 workflow 给 libminuitwrp_defaults.go 打补丁支持。
+RECOVERY_TOUCHSCREEN_SWAP_XY := true
+RECOVERY_TOUCHSCREEN_FLIP_Y := true
 TW_NO_USB_STORAGE := false
 
 DEVICE_RESOLUTION := 1920x1200
