@@ -30,6 +30,11 @@ BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_OFFSET := 0x00080000
 BOARD_RAMDISK_OFFSET := 0x15000000
 BOARD_TAGS_OFFSET := 0x14000000
+# MTK 设备的 recovery.img 必须带 DTB，否则 mkbootimg 报
+# ValueError: DTB image must not be empty.
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+
 BOARD_MKBOOTIMG_ARGS := --header_version 2 \
     --kernel_offset 0x00080000 \
     --ramdisk_offset 0x15000000 \
