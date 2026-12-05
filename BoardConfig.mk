@@ -34,6 +34,10 @@ BOARD_TAGS_OFFSET := 0x14000000
 # ValueError: DTB image must not be empty.
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+# 原厂 recovery.img 里 dtb_addr=0x54000000，且带 51239 字节 recovery_dtbo，
+# 缺这一段可能导致 recovery 模式硬件节点不全。
+BOARD_INCLUDE_RECOVERY_DTBO := true
+BOARD_PREBUILT_RECOVERY_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
 
 BOARD_MKBOOTIMG_ARGS := --header_version 2 \
     --kernel_offset 0x00080000 \
