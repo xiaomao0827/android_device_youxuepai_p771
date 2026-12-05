@@ -12,8 +12,8 @@ PRODUCT_MANUFACTURER := YOUXUEPAI
 PRODUCT_SHIPPING_API_LEVEL := 31
 PRODUCT_TARGET_VNDK_VERSION := 31
 
-# TWRP 只从 /etc/recovery.fstab 读分区表（twrp.cpp:393），
-# 同时保留 /system/etc/ 一份供 fs_mgr 逻辑使用。
+# 注意：recovery ramdisk 里的 /etc 是指向 system/etc 的符号链接，
+# 所以只装到 system/etc/ 即可，TWRP 读 /etc/recovery.fstab 会自动跟随链接。
+# 千万不要再往 root/etc/ 写文件 —— rsync 会因 root/etc 无法从目录变成符号链接而失败。
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/etc/recovery.fstab \
     $(DEVICE_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab
