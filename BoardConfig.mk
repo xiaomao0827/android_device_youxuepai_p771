@@ -24,10 +24,9 @@ TARGET_SUPPORTS_32_BIT_APPS := true
 TARGET_SUPPORTS_64_BIT_APPS := true
 
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
-# ★ 关键：必须带 root=/dev/ram，否则内核找不到根文件系统，recovery 起不来。
-# 对照原厂 /proc/cmdline 精简后的最小必要集合（512 字节限制内）。
-BOARD_KERNEL_CMDLINE := root=/dev/ram androidboot.hardware=mt6771 \
-    bootopt=64S3,32N2,64N2 buildvariant=userdebug
+# CRITICAL: root=/dev/ram is required, otherwise the kernel cannot locate a
+# root filesystem and recovery never reaches init (black screen / panic loop).
+BOARD_KERNEL_CMDLINE := root=/dev/ram androidboot.hardware=mt6771 bootopt=64S3,32N2,64N2 buildvariant=userdebug
 BOARD_KERNEL_BASE := 0x40000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_OFFSET := 0x00080000
