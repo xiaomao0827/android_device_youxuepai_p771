@@ -1,4 +1,7 @@
-system   /system_root  ext4  ro,barrier=1  wait,logical
+# system 在 super 逻辑分区里，需要 super 先挂载才能访问 dm-0。
+# TWRP 启动阶段 super 未挂载，这里不带 wait，避免阻塞启动；
+# 需要时在 TWRP 里手动勾选 Mount → System。
+/dev/block/mapper/system  /system_root  ext4  ro  defaults
 
 /dev/block/by-name/userdata  /data      ext4  noatime,nosuid,nodev,noauto_da_alloc,errors=panic  wait
 /dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait
