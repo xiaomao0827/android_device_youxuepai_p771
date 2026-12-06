@@ -1,7 +1,7 @@
-# system 在 super 逻辑分区里，需要 super 先挂载才能访问 dm-0。
-# TWRP 启动阶段 super 未挂载，这里不带 wait，避免阻塞启动；
-# 需要时在 TWRP 里手动勾选 Mount → System。
-/dev/block/mapper/system  /system_root  ext4  ro  defaults
+# NOTE: /system lives inside the super logical partition (dm-0) and cannot be
+# mounted until super is mapped. Listing it here (invalid flag, or "wait")
+# only stalls recovery startup, so it is intentionally omitted.
+# Mount it manually from TWRP's Mount menu when needed.
 
 /dev/block/by-name/userdata  /data      ext4  noatime,nosuid,nodev,noauto_da_alloc,errors=panic  wait
 /dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait
