@@ -6,7 +6,7 @@ MT6771 / Android 12 / 1200x1920
 - SoC: MT8788 (8 core, arm64)
 - Kernel: 4.19.191
 - Display: 1200x1920 @ 320dpi
-- Touch: Himax (event8, "mtk-tpd"), ABS_X 0-1920, ABS_Y 0-1200
+- Touch: Himax ("himax-touchscreen", event7), ABS_X 0-1199, ABS_Y 0-1919（mtk-tpd / event8 是死设备）
 - Brightness: /sys/class/leds/lcd-backlight/brightness
 
 ## 分区
