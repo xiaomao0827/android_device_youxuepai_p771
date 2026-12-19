@@ -3,15 +3,18 @@
 # only stalls recovery startup, so it is intentionally omitted.
 # Mount it manually from TWRP's Mount menu when needed.
 
-/dev/block/by-name/userdata  /data      ext4  noatime,nosuid,nodev,noauto_da_alloc,errors=panic  wait
-/dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait
-/dev/block/by-name/md_udc    /metadata  ext4  noatime,nosuid,nodev,discard                      wait
+/dev/block/by-name/userdata  /data      ext4  noatime,nosuid,nodev,noauto_da_alloc,errors=panic  wait,check,formattable
+/dev/block/by-name/cache     /cache     ext4  noatime,nosuid,nodev,noauto_da_alloc,discard      wait,check,formattable
+/dev/block/by-name/md_udc    /metadata  ext4  noatime,nosuid,nodev,discard                      wait,check,formattable
 
 /dev/block/by-name/boot      /boot      emmc  defaults  defaults
 /dev/block/by-name/recovery  /recovery  emmc  defaults  defaults
 /dev/block/by-name/nvram     /nvram     emmc  defaults  defaults
+# para is the misc partition; TWRP needs it to clear the bootloader control
+# block (BCB), otherwise reboot-to-recovery can loop back into recovery.
+/dev/block/by-name/para      /misc      emmc  defaults  defaults
 
-/dev/block/by-name/protect1  /protect_f  ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait
-/dev/block/by-name/protect2  /protect_s  ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait
-/dev/block/by-name/nvdata    /nvdata     ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait
-/dev/block/by-name/nvcfg     /nvcfg      ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait
+/dev/block/by-name/protect1  /mnt/vendor/protect_f  ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait,check,formattable
+/dev/block/by-name/protect2  /mnt/vendor/protect_s  ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait,check,formattable
+/dev/block/by-name/nvdata    /mnt/vendor/nvdata     ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait,check,formattable
+/dev/block/by-name/nvcfg     /mnt/vendor/nvcfg      ext4  noatime,nosuid,nodev,noauto_da_alloc,commit=1,nodelalloc  wait,check,formattable
