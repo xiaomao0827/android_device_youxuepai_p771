@@ -17,3 +17,8 @@ PRODUCT_TARGET_VNDK_VERSION := 31
 # 千万不要再往 root/etc/ 写文件 —— rsync 会因 root/etc 无法从目录变成符号链接而失败。
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab
+# USB configfs 初始化（原厂 init.recovery.mt6771.rc 里的关键两行）；
+# 同时装 mt6771 和 mt8788 两个名字，ro.hardware 用哪个都能导入。
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/init.recovery.mt6771.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6771.rc \
+    $(DEVICE_PATH)/init.recovery.mt8788.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt8788.rc
