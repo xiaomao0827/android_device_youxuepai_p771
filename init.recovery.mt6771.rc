@@ -1,0 +1,6 @@
+# P771 recovery USB fix: enable configfs USB gadget (stock sets these in
+# init.recovery.mt6771.rc). Without this, sys.usb.configfs stays 0 and the
+# configfs USB branch in init.rc never runs, so adb/USB in recovery is dead.
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.ffs.aio_compat 1
