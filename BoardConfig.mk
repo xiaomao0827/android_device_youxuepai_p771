@@ -61,8 +61,6 @@ BOARD_MAIN_SIZE := 10742661120
 BOARD_MAIN_PARTITION_LIST := system vendor product
 
 TW_INCLUDE_LOGICAL := true
-# /data 解密（TW_INCLUDE_CRYPTO=true 会自动带 FBE + metadata decrypt 宏）
-TW_INCLUDE_CRYPTO := true
 
 TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
